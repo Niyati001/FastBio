@@ -1,0 +1,33 @@
+<!doctype html><link rel=stylesheet href=common.css><style>
+body{background:#F5F3EE;font-family:Bricolage;color:var(--ink)}
+.hd{height:52px;display:flex;align-items:center;padding:0 32px;gap:22px;font:500 12px GeistMono;border-bottom:1px solid #16131c1f}
+.hd b{font:700 19px Bricolage;letter-spacing:-.02em}.code{background:#16131c0d;padding:5px 10px;border-radius:5px}
+.ctl{display:flex;align-items:flex-end;padding:22px 32px 0;gap:34px}
+.w{font:600 30px/1 Bricolage;letter-spacing:-.03em;color:#16131c40}.w.on{color:var(--ink)}.w small{display:block;font:500 11px GeistMono;letter-spacing:0;margin-top:7px}
+.seg{margin-left:auto;display:flex;border:1px solid #16131c;border-radius:8px;font:500 12px GeistMono;overflow:hidden}.seg span{padding:10px 14px;border-left:1px solid #16131c}.seg span:first-child{border:0}.seg .on{background:var(--ink);color:#fff}
+.run{background:var(--ink);color:#fff;font:600 16px Bricolage;padding:11px 30px;border-radius:8px}
+.stage{margin:26px 32px 0;display:grid;grid-template-columns:150px 150px 1fr;gap:0 20px;align-items:center}
+.who{font:700 26px/1 Bricolage;letter-spacing:-.03em}.who small{display:block;font:500 11px/1.5 GeistMono;letter-spacing:0;color:#16131c99;margin-top:8px}
+.stage canvas.t{width:150px;height:150px;border-radius:4px}.stage canvas.tp{width:100%;height:150px}
+.ax{grid-column:3;display:flex;font:500 10px GeistMono;color:#16131c80;height:26px;align-items:center;border-top:1px solid #16131c;border-bottom:1px solid #16131c;margin:8px 0}.ax span{width:15.77%;border-left:1px solid #16131c;padding-left:6px}
+.rv{margin:26px 32px 0;display:grid;grid-template-columns:1.1fr 1fr 1.2fr;border-top:1px solid #16131c}
+.rv>div{padding:18px 26px 0 0;border-right:1px solid #16131c1f;margin-right:26px}.rv>div:last-child{border:0;margin:0}
+.lab{font:500 11px GeistMono;letter-spacing:.06em;text-transform:uppercase;color:#16131c80}
+.big{font:800 168px/.84 Bricolage;letter-spacing:-.07em;font-stretch:75%}.big i{font-style:normal;color:var(--he)}
+.kv{font:500 12px/2 GeistMono}.kv b{float:right}
+.gp{display:flex;gap:5px;margin:14px 0}.gp i{width:26px;height:38px;border-radius:3px;border:1.5px dashed #16131c40}.gp i.k{background:var(--he);border:0}
+.ft{position:absolute;bottom:0;left:0;right:0;height:64px;border-top:1px solid #16131c1f;display:flex;padding:0 32px;align-items:center;gap:20px;font:500 11px GeistMono;color:#16131c80}.ft b{color:var(--ink);font:700 15px Bricolage;margin-left:5px}.ft .on{color:var(--he)}.ft .on b{color:var(--he)}
+</style><div class=hd><b>FastBio</b><span class=code>model = fastbio.accelerate(model)</span><span style="margin-left:auto">RTX A4000 &nbsp; 41% &nbsp; 6.2 / 16 GB &nbsp; 58 C &nbsp; 96 W</span><span>Terminal</span></div>
+<div class=ctl><div class="w on">Tumor detection<small>MahmoodLab/UNI ViT-L/16</small></div><div class=w>ICU early warning<small>GRU, 64 beds</small></div><div class=w>Genome assembly<small>2.1M paired reads</small></div>
+<div class=seg><span>A100</span><span>MI300X</span><span class=on>A4000 live</span></div><div class=run>Run</div></div>
+<div class=stage><div class=who style="color:var(--eo)">PyTorch<small>81,792 kernel launches<br>4,820 ms<br>1 slide</small></div><canvas class=t id=t1 width=300 height=300></canvas><canvas class=tp id=p></canvas>
+<div class=ax><span>760 ms</span><span>slide 2</span><span>slide 3</span><span>slide 4</span><span>slide 5</span><span>slide 6</span><span style="width:auto;flex:1"></span></div>
+<div class=who style="color:var(--he)">FastBio<small>6 kernel launches<br>760 ms<br>6 slides</small></div><canvas class=t id=t2 width=300 height=300></canvas><canvas class=tp id=f></canvas></div>
+<div class=rv><div><div class=lab>Same model, same GPU</div><div class=big>6.3<i>x</i></div></div>
+<div><div class=lab>Same answers</div><div class=kv style="margin-top:14px">mask SSIM<b>1.0000</b><br>flagged patches<b>144 / 144</b><br>max output diff<b>1.2e-3</b><br>slides per hour<b>68 to 436</b></div></div>
+<div><div class=lab>1,500 slides a day</div><div class=gp id=gp></div><div style="font:800 54px/1 Bricolage;letter-spacing:-.04em">Rs 35.5 lakh <span style="font-size:20px;font-weight:500;letter-spacing:0">saved a year</span></div></div></div>
+<div class=ft id=ft></div><script src=common.js></script><script>
+tape(p,'py',1,'#E5487F');tape(f,'fb',1,'#3E2A8F');gp.innerHTML='<i class=k></i><i class=k></i>'+'<i></i>'.repeat(9);
+ft.innerHTML=[['Tumor region','6.3',1],['Stain norm','3.1',1],['WSI aggregation','4.2',1],['Vitals risk','35.7'],['Imputation','5.2'],['Assembly','3.9'],['Alignment','4.4'],['AMR search','6.1'],['PLM attention','4.8'],['Pair update','4.9']].map(k=>`<span class="${k[2]?'on':''}">${k[0]}<b>${k[1]}x</b></span>`).join('');
+const im=new Image;im.src='../static/assets/tissue_004.png';im.onload=()=>fetch('../static/assets/tissue_004.flags.json').then(r=>r.json()).then(j=>{patches(t1,j.flagged,'#E5487F',im);patches(t2,j.flagged,'#3E2A8F',im)});
+</script>

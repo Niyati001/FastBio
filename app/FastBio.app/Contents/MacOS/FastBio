@@ -1,0 +1,6 @@
+#!/bin/bash
+# Double-click launcher: runs app.py from the folder this .app sits in.
+cd "$(dirname "$0")/../../.." || exit 1
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+PY="python3"; [ -x ".venv/bin/python" ] && PY=".venv/bin/python"
+exec "$PY" app.py >> /tmp/fastbio.log 2>&1

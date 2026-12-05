@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FastBio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="mark">FastBio</div>
+    <code class="one">model = fastbio.accelerate(model)</code>
+    <div class="target" id="target"></div>
+    <button class="live" id="live" title="GPU server">
+      <i class="dot"></i><span id="liveName">RTX A4000</span>
+      <span class="lv" id="liveVals">not connected</span>
+      <canvas id="spark" width="144" height="36"></canvas>
+    </button>
+    <button class="ghost" id="btnTour">How it works <kbd>H</kbd></button>
+    <button class="ghost" id="btnModels">Models <kbd>M</kbd></button>
+    <button class="ghost" id="btnCost">Cost <kbd>C</kbd></button>
+    <button class="ghost" id="btnTerm">Terminal <kbd>T</kbd></button>
+  </header>
+
+  <section class="ctl">
+    <nav class="wl" id="workloads"></nav>
+    <div class="gpus" id="gpus"></div>
+    <button class="run" id="run"><span id="runLabel">Run</span><kbd>R</kbd></button>
+  </section>
+
+  <section class="stage" id="stageWrap">
+    <div class="lane py">
+      <div class="lh"><h3>PyTorch</h3><div class="units"><b id="pyN">1</b><span id="pyU">slide</span></div></div>
+      <p id="pyL1"></p><p id="pyL2"></p>
+    </div>
+    <div class="axnote" id="axnote"></div>
+    <div class="lane fb">
+      <div class="lh"><h3>FastBio</h3><div class="units"><b id="fbN">6</b><span id="fbU">slides</span></div></div>
+      <p id="fbL1"></p><p id="fbL2"></p>
+    </div>
+    <canvas id="stage"></canvas>
+  </section>
+
+  <section class="reveal" id="reveal">
+    <div class="col c1">
+      <div class="lab" id="bigLab">Same model, same GPU</div>
+      <div class="big" id="big"><span id="bigN">6.3</span><i id="bigU">×</i></div>
+      <div class="line" id="line"></div>
+      <div class="note" id="setup"></div>
+    </div>
+    <div class="col c2">
+      <div class="lab">Same answers</div>
+      <div class="proof">
+        <div class="pv">
+          <canvas id="proof"></canvas>
+          <div class="pvl"><span class="eo">PyTorch</span><span class="he">FastBio</span></div>
+        </div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </div>
+    <div class="col c3" id="world"></div>
+  </section>
+
+</div>
+
+<aside class="sheet" id="sheet">
+  <div class="sh">
+    <div><h2>Supported models</h2><p>12 models, 4 areas, 10 kernels. One line each: <code>model = fastbio.accelerate(model)</code></p></div>
+    <div class="shr"><span>Speedup vs PyTorch eager, FP16</span><button class="ghost" id="btnModelsClose">Close</button></div>
+  </div>
+  <div class="sg" id="catalog"></div>
+</aside>
+
+<aside class="sheet cost" id="cost">
+  <div class="sh">
+    <div><h2>Cost calculator</h2><p>What switching to FastBio saves. GPUs rented on cloud, paid per hour used, 365 days a year. Median of 50 recorded runs.</p></div>
+    <div class="shr"><button class="ghost" id="btnCostReset">Reset</button><button class="ghost" id="btnCostClose">Close</button></div>
+  </div>
+  <div class="cg">
+    <form class="cl" id="cform" onsubmit="return false">
+      <div class="cfd"><span class="lab">Workload</span><div class="seg" id="cW"></div></div>
+      <div class="cfd"><span class="lab">GPU</span><div class="seg" id="cG"></div><span class="cfix" id="cFix"></span></div>
+      <div class="cfd"><span class="lab">Who is it for</span><div class="cper" id="cchips"></div></div>
+      <label class="cfd"><span class="lab" id="cNl">Slides a day</span><span class="cin"><input id="cN" type="number" min="1" step="1" inputmode="numeric"><em id="cNu"></em></span><input class="crg" id="cR" type="range" min="0" max="1000" step="1"></label>
+      <div class="cfd" id="cEveryF"><span class="lab">Score every bed every</span><div class="seg" id="cE"></div></div>
+      <div class="cfd"><span class="lab">Plan for</span><div class="seg" id="cY"></div></div>
+    </form>
+    <div class="cr" id="cres"></div>
+  </div>
+</aside>
+
+<aside class="sheet tour" id="tour">
+  <div class="tl">
+    <div class="tn"><span id="tourN">01</span><i>How FastBio works</i></div>
+    <h2 id="tourT"></h2>
+    <p id="tourC"></p>
+    <div class="tw"><div class="twb"><i></i><i></i><i></i><span>python · fastbio</span></div><pre class="con" id="tourCon"></pre></div>
+  </div>
+  <div class="tr"><canvas id="tourCv"></canvas></div>
+  <div class="tf">
+    <button class="ghost" id="tourPlay">Pause</button>
+    <div class="tsegs" id="tourSegs"></div>
+    <button class="ghost" id="tourClose">Close</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="drawer">
+  <div class="dh">
+    <span class="dt">GPU server</span><span class="ds" id="connState">not connected</span>
+    <button class="ghost" id="btnClose">Close</button>
+  </div>
+  <div class="db">
+    <div class="conn">
+      <form id="connForm" autocomplete="off">
+        <label>Host<input id="fHost" spellcheck="false"></label>
+        <div class="two"><label>User<input id="fUser" spellcheck="false"></label><label>Port<input id="fPort" inputmode="numeric"></label></div>
+        <div class="auth" id="authSeg"><button type="button" data-a="password" class="on">Password</button><button type="button" data-a="key">SSH key</button></div>
+        <label id="lPass">Password<input id="fPass" type="password"></label>
+        <label id="lKey" hidden>Key file<input id="fKey" placeholder="~/.ssh/id_ed25519" spellcheck="false"></label>
+        <label id="lPhrase" hidden>Passphrase, if any<input id="fPhrase" type="password"></label>
+        <button class="run small" id="btnConn" type="submit">Connect</button>
+        <p class="err" id="connErr"></p>
+      </form>
+      <div class="gauges" id="gauges" hidden>
+        <div class="g"><span>Utilisation</span><b id="gUtil">0</b><em>%</em><i><u id="bUtil"></u></i></div>
+        <div class="g"><span>Memory</span><b id="gMem">0</b><em id="gMemT">/ 16 GB</em><i><u id="bMem"></u></i></div>
+        <div class="g2"><div><span>Temperature</span><b id="gTemp">0</b><em>°C</em></div><div><span>Power</span><b id="gPow">0</b><em>W</em></div></div>
+        <p class="cmd">nvidia-smi, every second, over SSH</p>
+        <button class="ghost" id="btnDisc">Disconnect</button>
+      </div>
+    </div>
+    <div class="term" id="term"><div class="termhint" id="termHint">Connect to open a shell on the server.</div></div>
+  </div>
+</aside>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="app.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

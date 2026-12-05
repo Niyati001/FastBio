@@ -1,0 +1,27 @@
+<!doctype html><link rel=stylesheet href=common.css><style>
+body{background:#FBF8F3;font-family:Geist;color:var(--ink);display:grid;grid-template-columns:470px 1fr;grid-template-rows:64px 1fr 96px}
+.hd{grid-column:1/3;display:flex;align-items:center;padding:0 40px;gap:30px;font-size:13px;border-bottom:1px solid #16131c}
+.hd b{font:400 30px ISerif;font-style:italic}.hd i{font-style:normal;color:#8a8590}.hd .on{border-bottom:2px solid var(--ink);padding:21px 0}
+.l{padding:36px 40px;border-right:1px solid #16131c;display:flex;flex-direction:column}
+.kick{font:500 11px GeistMono;letter-spacing:.12em;text-transform:uppercase;color:#8a8590}
+.num{font:400 300px/.78 ISerif;letter-spacing:-.04em;margin:26px 0 0 -12px}.num i{font-size:150px;color:var(--he)}
+.sub{font:400 34px/1.1 ISerif;margin-top:22px}.sub em{color:var(--eo)}.sub u{text-decoration:none;color:var(--he);font-style:italic}
+.facts{margin-top:auto;font:400 13px/2.2 GeistMono;border-top:1px solid #16131c}.facts div{border-bottom:1px solid #16131c33;display:flex;justify-content:space-between}
+.r{padding:30px 40px;display:grid;grid-template-columns:400px 1fr;gap:34px}
+.slide{background:#fff;border:1px solid #16131c;padding:14px;height:max-content;transform:rotate(-1.2deg);box-shadow:8px 10px 0 #E5487F22}
+.slide canvas{width:370px;height:370px;display:block}.slide p{font:500 11px GeistMono;margin-top:10px;display:flex;justify-content:space-between}
+.tp canvas{width:100%;height:120px;display:block;margin:8px 0 26px}.tp h4{font:400 26px ISerif;display:flex;justify-content:space-between;align-items:baseline}.tp h4 span{font:500 12px GeistMono}
+.gp{display:flex;gap:6px;margin-top:8px}.gp i{width:30px;height:44px;border:1.5px solid var(--ink);border-radius:3px}.gp i.x{border-style:dashed;opacity:.25}.gp i.k{background:var(--he);border-color:var(--he)}
+.ft{grid-column:1/3;border-top:1px solid #16131c;display:flex;align-items:center;padding:0 40px;gap:26px;font:400 12px GeistMono}.ft b{font:400 24px ISerif;margin-left:6px}
+</style><div class=hd><b>FastBio</b><span class=on>Tumor detection</span><i>ICU early warning</i><i>Genome assembly</i><span style="margin-left:auto;font-family:GeistMono;font-size:12px">A100 &nbsp; MI300X &nbsp; <u>A4000 live 41% 58 C</u></span><span style="background:var(--ink);color:#fff;padding:9px 22px;border-radius:99px">Run</span></div>
+<div class=l><div class=kick>Fig. 1 &nbsp; Same model, same GPU, same answers</div><div class=num>6.3<i>x</i></div><div class=sub><em>4,820 ms</em> becomes <u>760 ms</u> per slide.</div>
+<div class=facts><div>mask SSIM<span>1.0000</span></div><div>flagged patches<span>144 / 144</span></div><div>max output diff<span>1.2e-3</span></div><div>slides per hour<span>68 to 436</span></div></div></div>
+<div class=r><div><div class=slide><canvas id=t width=740 height=740></canvas><p><span>tissue_004 H&amp;E</span><span>144 flagged</span></p></div>
+<div style="margin-top:34px"><div class=kick>1,500 slides a day</div><div class=gp id=gp></div><div style="font:400 44px ISerif;margin-top:10px">Rs 35.5 lakh saved a year</div></div></div>
+<div class=tp><h4>PyTorch eager<span>81,792 kernel launches</span></h4><canvas id=p></canvas><h4>FastBio<span>6 kernel launches per slide</span></h4><canvas id=f></canvas>
+<div class=kick>By the time PyTorch finishes one slide, FastBio has finished six.</div></div></div>
+<div class=ft id=ft></div><script src=common.js></script><script>
+tape(p,'py',1,'#E5487F');tape(f,'fb',1,'#3E2A8F');gp.innerHTML='<i class=k></i><i class=k></i>'+'<i class=x></i>'.repeat(9);
+ft.innerHTML=[['Tumor region','6.3'],['Stain norm','3.1'],['WSI aggregation','4.2'],['Vitals risk','35.7'],['Imputation','5.2'],['Assembly','3.9'],['Alignment','4.4'],['AMR search','6.1'],['PLM attention','4.8'],['Pair update','4.9']].map(k=>`<span>${k[0]}<b>${k[1]}x</b></span>`).join('');
+const im=new Image;im.src='../static/assets/tissue_004.png';im.onload=()=>fetch('../static/assets/tissue_004.flags.json').then(r=>r.json()).then(j=>patches(t,j.flagged,'#3E2A8F',im));
+</script>

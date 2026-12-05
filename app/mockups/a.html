@@ -1,0 +1,27 @@
+<!doctype html><link rel=stylesheet href=common.css><style>
+body{background:#DDDAD3;font-family:Plex;color:var(--ink);padding:26px}
+.face{height:100%;background:#ECEAE5;border-radius:18px;border:1px solid #c9c5bc;box-shadow:inset 0 1px 0 #fff,0 2px 0 #bdb9b0;display:grid;grid-template-columns:230px 1fr 290px;grid-template-rows:54px 1fr 150px}
+.hd{grid-column:1/4;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #cfcbc3;font-size:11px;letter-spacing:.14em;text-transform:uppercase;gap:28px}
+.hd b{font-family:Familjen;font-size:20px;letter-spacing:-.01em;text-transform:none}
+.col{padding:22px 24px;border-right:1px solid #cfcbc3}.lab{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#77736b;margin-bottom:10px}
+.key{height:58px;border-radius:9px;background:#F6F5F1;border:1px solid #bfbbb2;box-shadow:0 3px 0 #bfbbb2;margin-bottom:12px;padding:9px 12px;font-size:12px;display:flex;flex-direction:column;justify-content:space-between}
+.key.on{background:var(--ink);color:#fff;box-shadow:0 1px 0 #000;transform:translateY(2px)}.key small{font-size:9px;opacity:.6;letter-spacing:.1em}
+.run{width:118px;height:118px;border-radius:50%;background:var(--eo);border:6px solid #f6f5f1;box-shadow:0 0 0 1px #bfbbb2,0 5px 0 #bfbbb2;color:#fff;font:700 22px Familjen;display:grid;place-items:center;margin:26px auto 0}
+.lcd{margin:22px;background:#F8F7F3;border:1px solid #bfbbb2;border-radius:10px;box-shadow:inset 0 2px 6px #0001;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.lcd canvas{width:100%;height:92px;display:block}.row{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.big{font:700 150px/0.8 Familjen;letter-spacing:-.05em}.big span{font-size:70px}
+.read{font-size:11px;line-height:2.1;border-top:1px solid #cfcbc3;margin-top:14px;padding-top:10px}.read b{float:right;font-weight:500}
+.ft{grid-column:1/4;border-top:1px solid #cfcbc3;display:grid;grid-template-columns:repeat(10,1fr)}.k{padding:14px 12px;border-right:1px solid #cfcbc3;font-size:10px;line-height:1.35}.k b{display:block;font:700 26px Familjen;margin-top:8px}.led{width:7px;height:7px;border-radius:50%;background:#c9c5bc;margin-bottom:8px}.k.on .led{background:var(--he);box-shadow:0 0 0 3px #3e2a8f33}
+</style><div class=face><div class=hd><b>FastBio</b><span>KX-10 kernel accelerator</span><span style="margin-left:auto">RTX A4000 &nbsp;41% &nbsp;6.2/16 GB &nbsp;58 C &nbsp;96 W</span></div>
+<div class=col><div class=lab>Workload</div><div class="key on">Tumor detection<small>UNI VIT-L/16</small></div><div class=key>ICU early warning<small>GRU 64 BEDS</small></div><div class=key>Genome assembly<small>2.1M READS</small></div>
+<div class=lab style="margin-top:22px">GPU</div><div class=key>A100 80GB<small>SM_80</small></div><div class=key>MI300X<small>GFX942</small></div><div class="key on">RTX A4000<small>SM_86 LIVE</small></div></div>
+<div class=lcd><div class=row><span style="color:var(--eo)">PyTorch eager</span><span>81,792 kernel launches</span><span>4,820 ms</span></div><canvas id=p></canvas>
+<div class=row><span style="color:var(--he)">FastBio</span><span>6 kernel launches per slide</span><span>760 ms x 6 slides</span></div><canvas id=f></canvas>
+<div style="display:flex;gap:26px;align-items:flex-end;margin-top:auto"><div class=big>6.3<span>x</span></div><canvas id=t width=300 height=300 style="width:150px;height:150px;border:1px solid #bfbbb2"></canvas><div style="font-size:11px;line-height:2;flex:1"><div class=lab>Outputs identical</div>mask SSIM <b style="float:right">1.0000</b><br>flagged patches <b style="float:right">144/144</b><br>max diff <b style="float:right">1.2e-3</b></div></div></div>
+<div class=col style="border:0;border-left:1px solid #cfcbc3"><div class=lab>Fleet at 1,500 slides a day</div><div style="font:700 64px Familjen;letter-spacing:-.04em">11 <span style="color:#aaa">to</span> 2</div><div class=read>GPUs needed<b>11 to 2</b><br>Saved per year<b>Rs 35.5 lakh</b><br>Slides per hour<b>68 to 436</b></div><div class=run>RUN</div></div>
+<div class=ft id=ft></div></div><script src=common.js></script><script>
+tape(p,'py',1,'#E5487F');tape(f,'fb',1,'#3E2A8F');
+const ks=[['Tumor region','6.3',1],['Stain norm','3.1',1],['WSI aggregate','4.2',1],['Vitals risk','35.7'],['Imputation','5.2'],['Assembly graph','3.9'],['Read align','4.4'],['AMR search','6.1'],['PLM attention','4.8'],['Pair update','4.9']];
+ft.innerHTML=ks.map(k=>`<div class="k ${k[2]?'on':''}"><div class=led></div>${k[0]}<b>${k[1]}x</b></div>`).join('');
+const im=new Image;im.src='../static/assets/tissue_004.png';im.onload=()=>fetch('../static/assets/tissue_004.flags.json').then(r=>r.json()).then(j=>patches(t,j.flagged,'#3E2A8F',im));
+</script>

@@ -1,0 +1,12 @@
+@font-face{font-family:Bricolage;src:url(../static/fonts/bricolage.woff2);font-weight:200 800}
+@font-face{font-family:GeistMono;src:url(../static/fonts/geist-mono.woff2);font-weight:100 900}
+@font-face{font-family:Geist;src:url(../static/fonts/geist.woff2);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(../static/fonts/fraunces.woff2);font-weight:100 900}
+@font-face{font-family:ISerif;src:url(../static/fonts/instrument-serif.woff2)}
+@font-face{font-family:ISerif;src:url(../static/fonts/instrument-serif-italic.woff2);font-style:italic}
+@font-face{font-family:Plex;src:url(../static/fonts/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(../static/fonts/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Familjen;src:url(../static/fonts/familjen-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Familjen;src:url(../static/fonts/familjen-grotesk-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}html,body{width:1440px;height:900px;overflow:hidden}
+:root{--eo:#E5487F;--he:#3E2A8F;--ink:#16131C}
