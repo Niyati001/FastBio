@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+
+# Node (app tools)
+node_modules/
+
+# Data / weights / bench output
+checkpoints/
+data/
+*.pt
+*.pth
+*.safetensors
+bench-*.json
+*.webm
+
+# Original report copy (kept in docs/)
+FastBio_Final_Capstone_Report_*.pdf
+site/

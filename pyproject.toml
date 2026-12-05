@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel", "torch>=2.3", "ninja"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastbio"
+version = "1.0.0"
+description = "Cross-vendor fused GPU kernels for biomedical AI"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Manpreet Singh" },
+  { name = "Aditi Sikarwar" },
+  { name = "Niyati Gupta" },
+]
+dependencies = [
+  "torch>=2.3",
+  "triton>=2.3",
+  "numpy>=1.24",
+  "packaging",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.40", "timm>=0.9"]
+bench = ["pandas", "tabulate", "matplotlib"]
+dev = ["pytest>=7", "pytest-xdist", "ruff", "mypy"]
+
+[project.scripts]
+fastbio = "fastbio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fastbio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requires a CUDA or ROCm device", "slow: long running"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
