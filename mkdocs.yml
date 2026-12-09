@@ -1,8 +1,8 @@
 site_name: FastBio
-site_description: Fused GPU kernels for biomedical AI, on NVIDIA and AMD.
-site_url: https://devmanpreet5.github.io/FastBio/
-repo_url: https://github.com/DevManpreet5/FastBio
-repo_name: DevManpreet5/FastBio
+site_description: Fused GPU kernels for biomedical AI on NVIDIA and AMD.
+site_url: https://niyati001.github.io/FastBio/
+repo_url: https://github.com/Niyati001/FastBio
+repo_name: Niyati001/FastBio
 edit_uri: ""
 copyright: FastBio · Capstone CPG 2026-135 · Thapar Institute of Engineering and Technology · Apache 2.0
 
