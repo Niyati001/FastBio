@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="https://devmanpreet5.github.io/FastBio/"><b>📖 Documentation</b></a> ·
-  <a href="https://devmanpreet5.github.io/FastBio/getting-started/"><b>Get started</b></a> ·
-  <a href="https://devmanpreet5.github.io/FastBio/usage/"><b>Usage</b></a> ·
-  <a href="https://devmanpreet5.github.io/FastBio/how-it-works/"><b>How it works</b></a> ·
-  <a href="https://devmanpreet5.github.io/FastBio/results/"><b>Results</b></a> ·
-  <a href="https://devmanpreet5.github.io/FastBio/demo-app/"><b>Demo app</b></a> ·
+  <a href="https://niyati001.github.io/FastBio/"><b>📖 Documentation</b></a> ·
+  <a href="https://niyati001.github.io/FastBio/getting-started/"><b>Get started</b></a> ·
+  <a href="https://niyati001.github.io/FastBio/usage/"><b>Usage</b></a> ·
+  <a href="https://niyati001.github.io/FastBio/how-it-works/"><b>How it works</b></a> ·
+  <a href="https://niyati001.github.io/FastBio/results/"><b>Results</b></a> ·
+  <a href="https://niyati001.github.io/FastBio/demo-app/"><b>Demo app</b></a> ·
   <a href="docs/report/FastBio_Capstone_Report.pdf"><b>Report</b></a>
 </p>
 
@@ -58,7 +58,7 @@ FastBio: 1 module swaps, 0 graph rewrites
 ## Quick start
 
 ```bash
-git clone https://github.com/DevManpreet5/FastBio.git && cd FastBio
+git clone https://github.com/Niyati001/FastBio.git && cd FastBio
 pip install -e .                       # NVIDIA
 FASTBIO_ROCM_ARCH=gfx942 pip install -e .   # or AMD
 ```
@@ -74,7 +74,7 @@ fastbio models    # the 12 supported models
 cd app && pip install -r requirements.txt pywebview && python app.py
 ```
 
-Full setup: **[Getting started →](https://devmanpreet5.github.io/FastBio/getting-started/)**
+Full setup: **[Getting started →](https://niyati001.github.io/FastBio/getting-started/)**
 
 ## Demo app
 
@@ -118,16 +118,16 @@ mkdocs.yml    website config
 
 ## Docs
 
-Full documentation: **[devmanpreet5.github.io/FastBio](https://devmanpreet5.github.io/FastBio/)**
+Full documentation: **[devmanpreet5.github.io/FastBio](https://niyati001.github.io/FastBio/)**
 
 | | |
 |---|---|
-| 🚀 **[Getting started](https://devmanpreet5.github.io/FastBio/getting-started/)** | Install on NVIDIA, AMD or CPU, and accelerate your first model |
-| 🧰 **[Usage](https://devmanpreet5.github.io/FastBio/usage/)** | `accelerate()` options, direct kernels, CLI, config, custom kernels |
-| ⚙️ **[How it works](https://devmanpreet5.github.io/FastBio/how-it-works/)** | Fusion, the registry, verification, fallback |
-| 📊 **[Results](https://devmanpreet5.github.io/FastBio/results/)** | Every benchmark, correctness check, and how to reproduce |
-| 🖥️ **[Demo app](https://devmanpreet5.github.io/FastBio/demo-app/)** | Running the app, cost calculator, connecting a GPU server |
-| 💰 **[Cost analysis](https://devmanpreet5.github.io/FastBio/cost-analysis/)** | What the speedup saves in GPU rent per year, and the in-app calculator |
+| 🚀 **[Getting started](https://niyati001.github.io/FastBio/getting-started/)** | Install on NVIDIA, AMD or CPU, and accelerate your first model |
+| 🧰 **[Usage](https://niyati001.github.io/FastBio/usage/)** | `accelerate()` options, direct kernels, CLI, config, custom kernels |
+| ⚙️ **[How it works](https://niyati001.github.io/FastBio/how-it-works/)** | Fusion, the registry, verification, fallback |
+| 📊 **[Results](https://niyati001.github.io/FastBio/results/)** | Every benchmark, correctness check, and how to reproduce |
+| 🖥️ **[Demo app](https://niyati001.github.io/FastBio/demo-app/)** | Running the app, cost calculator, connecting a GPU server |
+| 💰 **[Cost analysis](https://niyati001.github.io/FastBio/cost-analysis/)** | What the speedup saves in GPU rent per year, and the in-app calculator |
 
 ## Team
 
