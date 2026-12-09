@@ -118,7 +118,7 @@ mkdocs.yml    website config
 
 ## Docs
 
-Full documentation: **[devmanpreet5.github.io/FastBio](https://niyati001.github.io/FastBio/)**
+Full documentation: **[https://niyati001.github.io/FastBio/](https://niyati001.github.io/FastBio/)**
 
 | | |
 |---|---|
